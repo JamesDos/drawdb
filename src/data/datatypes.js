@@ -54,6 +54,24 @@ const defaultTypesBase = {
     hasPrecision: false,
     canIncrement: true,
   },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: intColor,
+    checkDefault: (field) => {
+      let value = field.default;
+      if (strHasQuotes(value)) {
+        value = value.slice(1, -1);
+      }
+      if (!intRegex.test(value)) {
+        return false;
+      }
+      return ["1", "3", "5", "7", "9", "11"].includes(value);
+    },
+    hasCheck: true,
+    isSized: false,
+    hasPrecision: false,
+    canIncrement: false,
+  },
   DECIMAL: {
     type: "DECIMAL",
     color: decimalColor,
@@ -412,6 +430,24 @@ const mysqlTypesBase = {
     hasPrecision: false,
     canIncrement: true,
     signed: true,
+  },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: intColor,
+    checkDefault: (field) => {
+      let value = field.default;
+      if (strHasQuotes(value)) {
+        value = value.slice(1, -1);
+      }
+      if (!intRegex.test(value)) {
+        return false;
+      }
+      return ["1", "3", "5", "7", "9", "11"].includes(value);
+    },
+    hasCheck: true,
+    isSized: false,
+    hasPrecision: false,
+    canIncrement: false,
   },
   DECIMAL: {
     type: "DECIMAL",
@@ -865,6 +901,24 @@ const postgresTypesBase = {
       "INTEGER",
       "SMALLINT",
     ],
+  },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: intColor,
+    checkDefault: (field) => {
+      let value = field.default;
+      if (strHasQuotes(value)) {
+        value = value.slice(1, -1);
+      }
+      if (!intRegex.test(value)) {
+        return false;
+      }
+      return ["1", "3", "5", "7", "9", "11"].includes(value);
+    },
+    hasCheck: true,
+    isSized: false,
+    hasPrecision: false,
+    canIncrement: false,
   },
   DECIMAL: {
     type: "DECIMAL",
@@ -1418,6 +1472,24 @@ const sqliteTypesBase = {
     hasPrecision: false,
     canIncrement: true,
   },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: intColor,
+    checkDefault: (field) => {
+      let value = field.default;
+      if (strHasQuotes(value)) {
+        value = value.slice(1, -1);
+      }
+      if (!intRegex.test(value)) {
+        return false;
+      }
+      return ["1", "3", "5", "7", "9", "11"].includes(value);
+    },
+    hasCheck: true,
+    isSized: false,
+    hasPrecision: false,
+    canIncrement: false,
+  },
   REAL: {
     type: "REAL",
     color: decimalColor,
@@ -1588,6 +1660,24 @@ const mssqlTypesBase = {
     isSized: false,
     hasPrecision: false,
     canIncrement: true,
+  },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: intColor,
+    checkDefault: (field) => {
+      let value = field.default;
+      if (strHasQuotes(value)) {
+        value = value.slice(1, -1);
+      }
+      if (!intRegex.test(value)) {
+        return false;
+      }
+      return ["1", "3", "5", "7", "9", "11"].includes(value);
+    },
+    hasCheck: true,
+    isSized: false,
+    hasPrecision: false,
+    canIncrement: false,
   },
   BIGINT: {
     type: "BIGINT",
